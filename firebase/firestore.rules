@@ -21,7 +21,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasAll(['ad', 'puan', 'd', 't'])
         && request.resource.data.ad is string
         && request.resource.data.ad.matches('^[A-Za-z0-9ÇĞİÖŞÜÂÎÛçğıöşüâîû _.-]{3,16}$')
-        && request.resource.data.puan is int && request.resource.data.puan > 0 && request.resource.data.puan <= 3500
+        && request.resource.data.puan is int && request.resource.data.puan > 0 && request.resource.data.puan <= 4200
         && request.resource.data.d is int && request.resource.data.d >= 0 && request.resource.data.d <= 26
         && request.resource.data.t == request.time;
     }

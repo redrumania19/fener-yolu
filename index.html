@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Harf Çarkı · 26 harf, 3 dakika</title>
-<meta name="description" content="İslami bilgi yarışması: 26 harf, 26 soru, 3 dakika. Her oyunda farklı sorular, haftalık skor tablosu.">
+<title>Harf Çarkı · 26 harf, 5 dakika</title>
+<meta name="description" content="İslami bilgi yarışması: 26 harf, 26 soru, 5 dakika. Her oyunda farklı sorular, haftalık skor tablosu.">
 <meta name="theme-color" content="#0d1726">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="icon" href="/ikon-192.png">
 <link rel="apple-touch-icon" href="/ikon-192.png">
 <meta property="og:title" content="Harf Çarkı">
-<meta property="og:description" content="26 harf, 26 soru, 3 dakika. Sen kaç tane bileceksin?">
+<meta property="og:description" content="26 harf, 26 soru, 5 dakika. Sen kaç tane bileceksin?">
 <meta property="og:image" content="https://kandilyolu.com/ikon-512.png">
 <style>
 :root{--bg:#0d1726;--kart:#1b2d48;--altin:#e9c46a;--altin2:#f4dc9b;--krem:#f6efe0;--soluk:#9fb0c8;--yesil:#5cc98a;--kirmizi:#e5706b;--gri:#5d6b80}
@@ -57,7 +57,12 @@ h2{font-size:22px;color:var(--altin);text-align:center;margin:8px 0 12px}
 .merkez .kucuk{font-size:11px;color:var(--soluk);margin-top:2px}
 .ok{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--altin);filter:drop-shadow(0 2px 3px #0008)}
 .soru{background:var(--kart);border-radius:16px;padding:12px 16px;min-height:84px;font-size:18px;line-height:1.42;text-align:center;display:flex;align-items:center;justify-content:center;border:1px solid #2a4064}
-.ipucu{text-align:center;font-family:ui-monospace,Consolas,monospace;letter-spacing:3px;color:var(--altin2);min-height:22px;margin:7px 0 3px;font-size:17px}
+.ipucu{text-align:center;font-family:ui-monospace,Consolas,monospace;letter-spacing:4px;color:var(--altin2);min-height:24px;margin:8px 0 0;font-size:20px;font-weight:700;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}
+.ipucu .kel{display:flex;gap:5px}.ipucu .kt{font-style:normal;width:20px;height:28px;border-bottom:3px solid var(--altin);display:grid;place-items:center;font-size:19px;letter-spacing:0;line-height:1}.ipucu .ay{font-style:normal;letter-spacing:0;align-self:flex-end}
+.harfsay{text-align:center;color:var(--soluk);font-size:12px;margin:0 0 6px}
+.tanitim{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2a1f4a,#1b2d48);border:1px solid #4a3d7a;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px}
+.tanitim b{color:var(--altin2)}
+.tanitim a{color:var(--krem);font-weight:700;white-space:nowrap}
 .giris{display:flex;gap:8px}
 .giris input,.adgir input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #33507a;background:#0f1c2f;color:var(--krem);outline:none}
 .giris input:focus,.adgir input:focus{border-color:var(--altin)}
@@ -109,7 +114,7 @@ ol.lb li:nth-child(1) .rk{color:#ffd55a}ol.lb li:nth-child(2) .rk{color:#d6dde8}
 <section id="ekAna" class="ekran aktif">
   <div style="width:min(62vw,230px);margin:8px auto 0" id="anaCark"></div>
   <h1>Harf Çarkı</h1>
-  <p class="alt">26 harf · 26 soru · 3 dakika</p>
+  <p class="alt">26 harf · 26 soru · 5 dakika</p>
   <button class="btn dev" id="oyna">OYNA</button>
   <div class="istat"><div><b id="iEn">—</b><small>en iyi puan</small></div><div><b id="iOyun">0</b><small>oyun</small></div><div><b id="iBanka">…</b><small>soru</small></div></div>
   <div class="satirlar">
@@ -142,7 +147,7 @@ ol.lb li:nth-child(1) .rk{color:#ffd55a}ol.lb li:nth-child(2) .rk{color:#d6dde8}
     <div class="merkez"><div><div class="buyuk" id="harf">A</div><div class="kucuk" id="harfNot">ile başlar</div></div></div>
   </div>
   <div class="soru" id="soru" aria-live="polite"></div>
-  <div class="ipucu" id="ipucu"></div>
+  <div class="ipucu" id="ipucu"></div><div class="harfsay" id="harfSay"></div>
   <form class="giris" id="form" autocomplete="off">
     <input id="cevap" type="text" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cevabın…" aria-label="Cevap">
     <button class="btn" type="submit">Cevapla</button>
@@ -162,9 +167,10 @@ ol.lb li:nth-child(1) .rk{color:#ffd55a}ol.lb li:nth-child(2) .rk{color:#d6dde8}
   <div class="dokum" id="dokum"></div>
   <div class="sonbtn">
     <button class="btn tam" id="tekrar">Yeni oyun</button>
-    <button class="btn ikincil" id="paylas">Paylaş</button>
+    <button class="btn ikincil" id="paylas">📤 Paylaş</button>
     <button class="btn ikincil" id="sonSkor">🏆 Tablo</button>
   </div>
+  <div class="tanitim"><div style="font-size:30px">📖</div><div>Bu oyun <b>Bir Kıssa</b>'nın hediyesi. Kısa kıssa ve dua videoları için takip et:<br><a href="https://www.instagram.com/bir_kissa/" target="_blank" rel="noopener">Instagram @bir_kissa</a> · <a href="https://www.youtube.com/@birkissa" target="_blank" rel="noopener">YouTube @birkissa</a></div></div>
   <div class="liste" id="liste"></div>
   <p class="altlink">Her cevabın kaynağı satırında yazılıdır.</p>
 </section>
@@ -182,7 +188,7 @@ ol.lb li:nth-child(1) .rk{color:#ffd55a}ol.lb li:nth-child(2) .rk{color:#d6dde8}
 
 <script>
 const HARFLER=['A','B','C','Ç','D','E','F','G','H','İ','K','L','M','N','O','Ö','P','R','S','Ş','T','U','Ü','V','Y','Z'];
-const SURE=180, ADIM=360/26, DOGRU=100, HARF_CEZA=25, SN_BONUS=5;
+const SURE=300, ADIM=360/26, DOGRU=100, HARF_CEZA=25, SN_BONUS=5;
 const $=id=>document.getElementById(id);
 const depo={al(k,v){try{const x=localStorage.getItem('harfcarki.'+k);return x==null?v:JSON.parse(x)}catch(e){return v}},koy(k,v){try{localStorage.setItem('harfcarki.'+k,JSON.stringify(v))}catch(e){}}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -236,7 +242,10 @@ function sonraki(){
   if(matchMedia('(pointer:fine)').matches)$('cevap').focus();
 }
 const harfMi=ch=>/[\p{L}\p{N}]/u.test(ch);
-function ipucuCiz(){const q=O.qs[O.i],n=O.acik[O.i];let k=0;$('ipucu').textContent=n?[...q.c].map(ch=>harfMi(ch)?(k++<n?ch:'_'):(ch===' '?' ':ch)).join(' '):''}
+function ipucuCiz(){const q=O.qs[O.i],n=O.acik[O.i];let k=0;
+  const kel=q.c.trim().split(/\s+/), say=[...q.c].filter(harfMi).length;
+  $('ipucu').innerHTML=kel.map(w=>'<span class="kel">'+[...w].map(ch=>harfMi(ch)?'<i class="kt">'+(k++<n?esc(ch):'')+'</i>':'<i class="ay">'+esc(ch)+'</i>').join('')+'</span>').join('');
+  $('harfSay').textContent=(kel.length>1?kel.length+' kelime · ':'')+say+' harf'}
 function dugmeler(ac){['harfAl','pas','bilmiyorum','cevap'].forEach(id=>$(id).disabled=!ac)}
 const soruPuan=i=>Math.max(25,DOGRU-HARF_CEZA*O.acik[i]);
 function sonuc(dogru,metin){
@@ -269,9 +278,39 @@ function bitir(){
   O.d=d;$('sira').textContent='';goster('ekSonuc');skorGonder(O.puan,d);
 }
 $('tekrar').onclick=basla;
-$('paylas').onclick=async()=>{const metin=`Harf Çarkı'nda 26 sorudan ${O.d} doğru, ${O.puan} puan yaptım! Sen kaç bilirsin?`,url='https://kandilyolu.com/';
-  try{if(navigator.share){await navigator.share({title:'Harf Çarkı',text:metin,url});return}}catch(e){return}
-  try{await navigator.clipboard.writeText(metin+' '+url);$('paylas').textContent='Kopyalandı ✓';setTimeout(()=>$('paylas').textContent='Paylaş',1800)}catch(e){prompt('Kopyala:',metin+' '+url)}};
+const IG='bir_kissa', YT='birkissa';
+function paylasMetni(){return `Harf Çarkı'nda 26 sorudan ${O.d} doğru, ${O.puan} puan yaptım! Sen kaç bilirsin? 👉 kandilyolu.com\nDaha fazla kıssa ve bilgi için: Instagram @${IG} · YouTube @${YT}`}
+function kartCiz(){
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  let g=x.createRadialGradient(W/2,300,50,W/2,600,1400);g.addColorStop(0,'#24395c');g.addColorStop(1,'#0b1422');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const F='"Segoe UI",system-ui,Roboto,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillStyle='#e9c46a';x.font=`800 92px ${F}`;x.fillText('Harf Çarkı',W/2,250);
+  x.fillStyle='#9fb0c8';x.font=`500 40px ${F}`;x.fillText('26 harf · 26 soru · 5 dakika',W/2,335);
+  const cx=W/2,cy=840,R=340;
+  O.qs.forEach((q,i)=>{const a=(i*ADIM-90)*Math.PI/180,px=cx+R*Math.cos(a),py=cy+R*Math.sin(a),s=O.durum[i];
+    x.beginPath();x.arc(px,py,38,0,7);x.fillStyle=s==='d'?'#5cc98a':s==='y'?'#e5706b':'#2a3d5c';x.fill();
+    x.fillStyle=s==='d'?'#06240f':'#f6efe0';x.font=`800 36px ${F}`;x.fillText(q.h,px,py+2)});
+  x.beginPath();x.arc(cx,cy,235,0,7);x.fillStyle='#1b2d48';x.fill();x.lineWidth=8;x.strokeStyle='#e9c46a';x.stroke();
+  x.fillStyle='#e9c46a';x.font=`800 150px ${F}`;x.fillText(O.puan,cx,cy-25);
+  x.fillStyle='#f6efe0';x.font=`600 44px ${F}`;x.fillText('puan',cx,cy+85);
+  x.fillStyle='#f6efe0';x.font=`700 64px ${F}`;x.fillText(`26 sorudan ${O.d} doğru`,W/2,1330);
+  x.fillStyle='#f4dc9b';x.font=`600 46px ${F}`;x.fillText(unvanBul(O.d).replace(/\s*🌟/,''),W/2,1415);
+  x.fillStyle='#e9c46a';const bw=880,bh=140,by=1520;x.beginPath();x.roundRect((W-bw)/2,by,bw,bh,65);x.fill();
+  x.fillStyle='#2b1f00';x.font=`800 56px ${F}`;x.fillText('Sen de oyna: kandilyolu.com',W/2,by+bh/2+2);
+  x.fillStyle='#9fb0c8';x.font=`500 40px ${F}`;x.fillText('Bu oyun Bir Kıssa\'nın hediyesidir',W/2,1745);
+  x.fillStyle='#f6efe0';x.font=`700 48px ${F}`;x.fillText(`Instagram @${IG}  ·  YouTube @${YT}`,W/2,1825);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+$('paylas').onclick=async()=>{
+  const metin=paylasMetni(),btn=$('paylas');btn.disabled=true;
+  try{const b=await kartCiz(),f=new File([b],'harf-carki-sonuc.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:metin,title:'Harf Çarkı'})}catch(e){}btn.disabled=false;return}
+    if(navigator.share){try{await navigator.share({title:'Harf Çarkı',text:metin,url:'https://kandilyolu.com/'})}catch(e){}btn.disabled=false;return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='harf-carki-sonuc.png';a.click();
+    try{await navigator.clipboard.writeText(metin);btn.textContent='Görsel indi, yazı kopyalandı ✓'}catch(e){}
+    setTimeout(()=>btn.textContent='📤 Paylaş',2500);
+  }catch(e){try{await navigator.clipboard.writeText(metin)}catch(_){}}
+  btn.disabled=false};
 
 /* ---------- ad ---------- */
 const NAME_RE=/^[A-Za-z0-9ÇĞİÖŞÜÂÎÛçğıöşüâîû _.\-]{3,16}$/;
@@ -331,7 +370,7 @@ $('tHafta').onclick=()=>{sekme='hafta';tabloGoster()};$('tTum').onclick=()=>{sek
 
 function anaGuncelle(){const en=depo.al('en',0);$('iEn').textContent=en||'—';$('iOyun').textContent=depo.al('oyun',0);const ad=depo.al('ad','');$('adGoster').textContent=ad?('Oyuncu: '+ad):'Adsız oyuncu'}
 anaGuncelle();$('oyna').disabled=true;$('oyna').textContent='Yükleniyor…';
-fetch('/sorular.json?v=1797192481').then(r=>r.json()).then(b=>{BANKA=b;$('iBanka').textContent=Object.values(b).reduce((a,x)=>a+x.length,0);$('oyna').disabled=false;$('oyna').textContent='OYNA'}).catch(()=>{$('oyna').textContent='Bağlantı hatası, yenile'});
+fetch('/sorular.json?v=1797194650').then(r=>r.json()).then(b=>{BANKA=b;$('iBanka').textContent=Object.values(b).reduce((a,x)=>a+x.length,0);$('oyna').disabled=false;$('oyna').textContent='OYNA'}).catch(()=>{$('oyna').textContent='Bağlantı hatası, yenile'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script>
 </body>

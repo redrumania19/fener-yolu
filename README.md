@@ -1,8 +1,8 @@
 # Harf Çarkı (kandilyolu.com ana sayfa)
 
-2026-12-13'ten beri kandilyolu.com ana sayfası **Harf Çarkı**: 26 harf, her harften rastgele bir soru, 3 dakika.
+2026-12-13'ten beri kandilyolu.com ana sayfası **Harf Çarkı**: 26 harf, her harften rastgele bir soru, 5 dakika.
 - `index.html`, `sorular.json` (929 soru), `sw.js`, `manifest.webmanifest`, ikonlar: `D:/reels/Harf Carki/app/build.py` ile üretilir (kaynak sorular `D:/reels/Harf Carki/sorular_son/`).
-- Puan: doğru 100, harf al −25 (soru başı en çok 3 harf), hepsi bitince kalan saniye × 5.
+- Puan: doğru 100, harf al −25 (soru başı en çok 3 harf), hepsi bitince kalan saniye × 5 (süre 5 dk).
 - Skor tablosu: Firestore `harfcarki/{uid}` (tüm zamanlar) ve `harfcarki_hafta/{yıl-hafta}/skor/{uid}` (haftalık); kurallar `firebase/firestore.rules`.
 - Eski Kandil Yolu oyunu `oyun/index.html` içinde, kandilyolu.com/oyun/ adresinde duruyor. `/cark/` ana sayfaya yönlenir.
 
