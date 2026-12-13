@@ -343,10 +343,10 @@ async function yaz(yol,ad,puan,d){
   const r=await fetch(`${FBURL}:commit?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.idToken},body:JSON.stringify(body)});return r.ok}
 async function skorGonder(puan,d){
   const ad=depo.al('ad','');if(!ad||puan<=0)return;
-  const h=hafta(),hb=depo.al('hafta',{});
+  const h=hafta(),hb=depo.al('hafta2',{});
   try{
-    if(puan>(hb[h]||0)){if(await yaz(`harfcarki_hafta/${h}/skor`,ad,puan,d)){hb[h]=puan;depo.koy('hafta',{[h]:puan})}}
-    if(puan>depo.al('gonderilen',0)){if(await yaz('harfcarki',ad,puan,d))depo.koy('gonderilen',puan)}
+    if(puan>(hb[h]||0)){if(await yaz(`harfcarki_hafta/${h}/skor`,ad,puan,d)){hb[h]=puan;depo.koy('hafta2',{[h]:puan})}}
+    if(puan>depo.al('gonderilen2',0)){if(await yaz('harfcarki',ad,puan,d))depo.koy('gonderilen2',puan)}
     const l=await liste('hafta');const me=(depo.al('fb',{})||{}).uid;const s=l.findIndex(x=>x.u===me);
     if(s>=0)$('sira').textContent=`Bu hafta ${s+1}. sıradasın 🏆`;
   }catch(e){}
@@ -370,7 +370,7 @@ $('tHafta').onclick=()=>{sekme='hafta';tabloGoster()};$('tTum').onclick=()=>{sek
 
 function anaGuncelle(){const en=depo.al('en',0);$('iEn').textContent=en||'—';$('iOyun').textContent=depo.al('oyun',0);const ad=depo.al('ad','');$('adGoster').textContent=ad?('Oyuncu: '+ad):'Adsız oyuncu'}
 anaGuncelle();$('oyna').disabled=true;$('oyna').textContent='Yükleniyor…';
-fetch('/sorular.json?v=1797194650').then(r=>r.json()).then(b=>{BANKA=b;$('iBanka').textContent=Object.values(b).reduce((a,x)=>a+x.length,0);$('oyna').disabled=false;$('oyna').textContent='OYNA'}).catch(()=>{$('oyna').textContent='Bağlantı hatası, yenile'});
+fetch('/sorular.json?v=1797195028').then(r=>r.json()).then(b=>{BANKA=b;$('iBanka').textContent=Object.values(b).reduce((a,x)=>a+x.length,0);$('oyna').disabled=false;$('oyna').textContent='OYNA'}).catch(()=>{$('oyna').textContent='Bağlantı hatası, yenile'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script>
 </body>
