@@ -38,60 +38,65 @@ service cloud.firestore {
       allow delete: if false;
     }
     // Harf Çarkı günlük istatistik: sadece sayaç artırılabilir (kişisel veri yok), toplu sayılar herkese açık okunur.
-    function eskiIstat() { return resource == null ? {} : resource.data; }
-    function artis(f, m) {
-      return !(f in request.resource.data)
-        || (request.resource.data[f] is int
-            && request.resource.data[f] >= eskiIstat().get(f, 0)
-            && request.resource.data[f] <= eskiIstat().get(f, 0) + m);
+    // Sadece bu yazımda değişen alanlar denetlenir (ucuz kural; eskisi ifade sınırına takılıyordu).
+    function ar(c, n, o, f, m) {
+      return !(f in c) || (n[f] is int && n[f] >= o.get(f, 0) && n[f] <= o.get(f, 0) + m);
+    }
+    function istatOk(n, o) {
+      return istatDenetle(n.diff(o).affectedKeys(), n, o);
+    }
+    function istatDenetle(c, n, o) {
+      return ar(c, n, o, 'acilis', 1)
+        && ar(c, n, o, 'tekil', 1)
+        && ar(c, n, o, 'yeni', 1)
+        && ar(c, n, o, 'kIg', 1)
+        && ar(c, n, o, 'kYt', 1)
+        && ar(c, n, o, 'kFb', 1)
+        && ar(c, n, o, 'kDiger', 1)
+        && ar(c, n, o, 'kDogrudan', 1)
+        && ar(c, n, o, 'basla', 1)
+        && ar(c, n, o, 'bitti', 1)
+        && ar(c, n, o, 'tamam', 1)
+        && ar(c, n, o, 'cikis', 1)
+        && ar(c, n, o, 'paylas', 1)
+        && ar(c, n, o, 'puanTop', 4200)
+        && ar(c, n, o, 'dTop', 26)
+        && ar(c, n, o, 'harfAl', 78)
+        && ar(c, n, o, 'pas', 500)
+        && ar(c, n, o, 'y00', 1)
+        && ar(c, n, o, 'y01', 1)
+        && ar(c, n, o, 'y02', 1)
+        && ar(c, n, o, 'y03', 1)
+        && ar(c, n, o, 'y04', 1)
+        && ar(c, n, o, 'y05', 1)
+        && ar(c, n, o, 'y06', 1)
+        && ar(c, n, o, 'y07', 1)
+        && ar(c, n, o, 'y08', 1)
+        && ar(c, n, o, 'y09', 1)
+        && ar(c, n, o, 'y10', 1)
+        && ar(c, n, o, 'y11', 1)
+        && ar(c, n, o, 'y12', 1)
+        && ar(c, n, o, 'y13', 1)
+        && ar(c, n, o, 'y14', 1)
+        && ar(c, n, o, 'y15', 1)
+        && ar(c, n, o, 'y16', 1)
+        && ar(c, n, o, 'y17', 1)
+        && ar(c, n, o, 'y18', 1)
+        && ar(c, n, o, 'y19', 1)
+        && ar(c, n, o, 'y20', 1)
+        && ar(c, n, o, 'y21', 1)
+        && ar(c, n, o, 'y22', 1)
+        && ar(c, n, o, 'y23', 1)
+        && ar(c, n, o, 'y24', 1)
+        && ar(c, n, o, 'y25', 1);
     }
     match /harfcarki_istat/{gun} {
       allow read: if true;
-      allow create, update: if gun.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+      allow create: if gun.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
         && request.resource.data.keys().hasOnly(['acilis', 'tekil', 'yeni', 'kIg', 'kYt', 'kFb', 'kDiger', 'kDogrudan', 'basla', 'bitti', 'tamam', 'cikis', 'paylas', 'puanTop', 'dTop', 'harfAl', 'pas', 'y00', 'y01', 'y02', 'y03', 'y04', 'y05', 'y06', 'y07', 'y08', 'y09', 'y10', 'y11', 'y12', 'y13', 'y14', 'y15', 'y16', 'y17', 'y18', 'y19', 'y20', 'y21', 'y22', 'y23', 'y24', 'y25'])
-        && artis('acilis', 1)
-        && artis('tekil', 1)
-        && artis('yeni', 1)
-        && artis('kIg', 1)
-        && artis('kYt', 1)
-        && artis('kFb', 1)
-        && artis('kDiger', 1)
-        && artis('kDogrudan', 1)
-        && artis('basla', 1)
-        && artis('bitti', 1)
-        && artis('tamam', 1)
-        && artis('cikis', 1)
-        && artis('paylas', 1)
-        && artis('puanTop', 4200)
-        && artis('dTop', 26)
-        && artis('harfAl', 78)
-        && artis('pas', 500)
-        && artis('y00', 1)
-        && artis('y01', 1)
-        && artis('y02', 1)
-        && artis('y03', 1)
-        && artis('y04', 1)
-        && artis('y05', 1)
-        && artis('y06', 1)
-        && artis('y07', 1)
-        && artis('y08', 1)
-        && artis('y09', 1)
-        && artis('y10', 1)
-        && artis('y11', 1)
-        && artis('y12', 1)
-        && artis('y13', 1)
-        && artis('y14', 1)
-        && artis('y15', 1)
-        && artis('y16', 1)
-        && artis('y17', 1)
-        && artis('y18', 1)
-        && artis('y19', 1)
-        && artis('y20', 1)
-        && artis('y21', 1)
-        && artis('y22', 1)
-        && artis('y23', 1)
-        && artis('y24', 1)
-        && artis('y25', 1);
+        && istatOk(request.resource.data, {});
+      allow update: if request.resource.data.keys().hasOnly(['acilis', 'tekil', 'yeni', 'kIg', 'kYt', 'kFb', 'kDiger', 'kDogrudan', 'basla', 'bitti', 'tamam', 'cikis', 'paylas', 'puanTop', 'dTop', 'harfAl', 'pas', 'y00', 'y01', 'y02', 'y03', 'y04', 'y05', 'y06', 'y07', 'y08', 'y09', 'y10', 'y11', 'y12', 'y13', 'y14', 'y15', 'y16', 'y17', 'y18', 'y19', 'y20', 'y21', 'y22', 'y23', 'y24', 'y25'])
+        && istatOk(request.resource.data, resource.data);
       allow delete: if false;
     }
     match /{document=**} {
