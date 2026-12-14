@@ -228,9 +228,9 @@ function cevir(i){let a=-i*ADIM;while(a>=O.aci)a-=360;while(a<O.aci-360)a+=360;O
 function basla(){
   if(!BANKA) return;
   const qs=soruSec();
-  O={qs,sira:qs.map((_,i)=>i),durum:Array(qs.length).fill(null),acik:Array(qs.length).fill(0),kazanc:Array(qs.length).fill(0),kalan:SURE,i:null,bitti:false,kilit:false,aci:0,yd:0,puan:0};
+  O={qs,sira:qs.map((_,i)=>i),durum:Array(qs.length).fill(null),acik:Array(qs.length).fill(0),kazanc:Array(qs.length).fill(0),kalan:SURE,pasSay:0,i:null,bitti:false,kilit:false,aci:0,yd:0,puan:0};
   const t=$('tekerlek');t.innerHTML=carkSvg(qs,true);t.style.transition='none';t.style.transform='rotate(0deg)';void t.getBBox();t.style.transition='';
-  goster('ekOyun');guncelle();clearInterval(zam);zam=setInterval(tik,1000);sonraki();
+  goster('ekOyun');guncelle();clearInterval(zam);zam=setInterval(tik,1000);sonraki();istat({basla:1});
 }
 function tik(){if(O.bitti)return;O.kalan--;guncelle();if(O.kalan<=0)bitir()}
 function guncelle(){const k=Math.max(0,O.kalan);$('sure').textContent=Math.floor(k/60)+':'+String(k%60).padStart(2,'0');$('sure').classList.toggle('az',k<=20);$('zbar').style.width=(k/SURE*100)+'%';$('puan').textContent=O.puan+' puan'}
@@ -260,9 +260,9 @@ $('form').onsubmit=e=>{e.preventDefault();if(!O||O.kilit||O.bitti)return;const v
   if(dogruMu(O.qs[O.i],v))sonuc(true,'Doğru! +'+soruPuan(O.i));
   else{const s=$('soru');s.classList.remove('sallan');void s.offsetWidth;s.classList.add('sallan');O.yd++;if(O.yd>=2)sonuc(false,'Olmadı. Doğru cevap:');else $('cevap').select()}};
 $('harfAl').onclick=()=>{if(O.kilit)return;const q=O.qs[O.i],n=[...q.c].filter(harfMi).length;if(O.acik[O.i]<n-1&&O.acik[O.i]<3){O.acik[O.i]++;ipucuCiz();$('harfAl').disabled=O.acik[O.i]>=3||O.acik[O.i]>=n-1}};
-$('pas').onclick=()=>{if(O.kilit)return;const i=O.i;O.durum[i]='p';$('hd'+i).classList.remove('simdi');$('hd'+i).classList.add('pas');O.sira.push(i);sonraki()};
+$('pas').onclick=()=>{if(O.kilit)return;const i=O.i;O.pasSay++;O.durum[i]='p';$('hd'+i).classList.remove('simdi');$('hd'+i).classList.add('pas');O.sira.push(i);sonraki()};
 $('bilmiyorum').onclick=()=>{if(O.kilit)return;sonuc(false,'Doğru cevap:')};
-$('cikis').onclick=()=>{if(confirm('Oyundan çıkılsın mı? Puan kaydedilmez.')){O.bitti=true;clearInterval(zam);$('geri').classList.remove('goster');anaGuncelle();goster('ekAna')}};
+$('cikis').onclick=()=>{if(confirm('Oyundan çıkılsın mı? Puan kaydedilmez.')){O.bitti=true;istat({cikis:1});clearInterval(zam);$('geri').classList.remove('goster');anaGuncelle();goster('ekAna')}};
 document.addEventListener('visibilitychange',()=>{if(!O||O.bitti)return;clearInterval(zam);if(!document.hidden)zam=setInterval(tik,1000)});
 
 function unvanBul(d){if(d>=24)return'Mükemmel! Gerçek bir usta 🌟';if(d>=19)return'Çok iyi! Konuya hâkimsin';if(d>=13)return'Güzel! Yarıdan fazlası';if(d>=7)return'Fena değil, bir tur daha?';return'Her soru yeni bir bilgi. Tekrar dene!'}
@@ -276,6 +276,7 @@ function bitir(){
   $('dokum').innerHTML=`<span>${d} doğru cevap</span><span>+${d*DOGRU}</span>`+(harfSay?`<span>${harfSay} harf alındı</span><span>−${d*DOGRU-ham}</span>`:'')+`<span>${hepsi?'Süre bonusu ('+Math.max(0,O.kalan)+' sn × '+SN_BONUS+')':'Süre bitti, bonus yok'}</span><span>+${bonus}</span>`;
   $('liste').innerHTML=O.qs.map((q,i)=>{const s=O.durum[i],cl=s==='d'?'d':(s==='y'?'y':'');return`<div class="st"><div class="h ${cl}">${q.h}</div><div><div>${esc(q.ip)}</div><div class="c">${esc(q.c)}${q.ek?' '+esc(q.ek):''}</div><div class="s">${esc(q.k)}</div></div></div>`}).join('');
   O.d=d;$('sira').textContent='';goster('ekSonuc');skorGonder(O.puan,d);
+  {const st={bitti:1,puanTop:O.puan,dTop:d,harfAl:harfSay,pas:Math.min(O.pasSay,500),tamam:hepsi?1:0};O.qs.forEach((q,i)=>{if(O.durum[i]!=='d'){const k=HARFLER.indexOf(q.h);if(k>=0)st['y'+String(k).padStart(2,'0')]=1}});istat(st)}
 }
 $('tekrar').onclick=basla;
 const IG='bir_kissa', YT='birkissa';
@@ -302,7 +303,7 @@ function kartCiz(){
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 $('paylas').onclick=async()=>{
-  const metin=paylasMetni(),btn=$('paylas');btn.disabled=true;
+  const metin=paylasMetni(),btn=$('paylas');btn.disabled=true;istat({paylas:1});
   try{const b=await kartCiz(),f=new File([b],'harf-carki-sonuc.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:metin,title:'Harf Çarkı'})}catch(e){}btn.disabled=false;return}
     if(navigator.share){try{await navigator.share({title:'Harf Çarkı',text:metin,url:'https://kandilyolu.com/'})}catch(e){}btn.disabled=false;return}
@@ -330,6 +331,16 @@ $('oyna').onclick=()=>{if(!depo.al('adSoruldu',0))adIste(basla);else basla()};
 /* ---------- skor tablosu (Firebase, oyuncu başına tek satır) ---------- */
 const FB={project:'fener-yolu-99e3b',key:'AIzaSyDwuL2YeJP8sz7OQ0keRsrFKUsEHNlRVq4'};
 const FBURL=`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents`;
+/* ---------- istatistik: günlük sayaçlar (Türkiye günü), kişisel veri yok ---------- */
+function bugunTR(){return new Date(Date.now()+3*36e5).toISOString().slice(0,10)}
+function istat(alan){try{const name=`projects/${FB.project}/databases/(default)/documents/harfcarki_istat/${bugunTR()}`;
+  const tr=Object.entries(alan).filter(([k,v])=>v>0).map(([k,v])=>({fieldPath:k,increment:{integerValue:String(Math.round(v))}}));if(!tr.length)return;
+  fetch(`${FBURL}:commit?key=${FB.key}`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name,fields:{}},updateMask:{fieldPaths:[]},updateTransforms:tr}]})}).catch(()=>{})}catch(e){}}
+(function(){const a={acilis:1},g=bugunTR();
+  if(depo.al('gun','')!==g){depo.koy('gun',g);a.tekil=1;const r=document.referrer||'',u=navigator.userAgent||'';
+    if(/instagram/i.test(r)||/Instagram/.test(u))a.kIg=1;else if(/youtube|youtu\.be/i.test(r))a.kYt=1;else if(/facebook|FBAN|FBAV/i.test(r+u))a.kFb=1;else if(r&&!/kandilyolu\.com/.test(r))a.kDiger=1;else a.kDogrudan=1;
+    if(!depo.al('ilk',0)){depo.koy('ilk',1);a.yeni=1}}
+  istat(a)})();
 function hafta(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const g=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-g);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-'+String(w).padStart(2,'0')}
 async function fbAuth(){
   let a=depo.al('fb',null);if(a&&a.uid&&a.idToken&&a.exp>Date.now()+60000)return a;let r;
@@ -370,7 +381,7 @@ $('tHafta').onclick=()=>{sekme='hafta';tabloGoster()};$('tTum').onclick=()=>{sek
 
 function anaGuncelle(){const en=depo.al('en',0);$('iEn').textContent=en||'—';$('iOyun').textContent=depo.al('oyun',0);const ad=depo.al('ad','');$('adGoster').textContent=ad?('Oyuncu: '+ad):'Adsız oyuncu'}
 anaGuncelle();$('oyna').disabled=true;$('oyna').textContent='Yükleniyor…';
-fetch('/sorular.json?v=1797195028').then(r=>r.json()).then(b=>{BANKA=b;$('iBanka').textContent=Object.values(b).reduce((a,x)=>a+x.length,0);$('oyna').disabled=false;$('oyna').textContent='OYNA'}).catch(()=>{$('oyna').textContent='Bağlantı hatası, yenile'});
+fetch('/sorular.json?v=1797235670').then(r=>r.json()).then(b=>{BANKA=b;$('iBanka').textContent=Object.values(b).reduce((a,x)=>a+x.length,0);$('oyna').disabled=false;$('oyna').textContent='OYNA'}).catch(()=>{$('oyna').textContent='Bağlantı hatası, yenile'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script>
 </body>
